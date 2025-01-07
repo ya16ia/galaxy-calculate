@@ -19,6 +19,8 @@ export default {
     },
     extend: {
       colors: {
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
         // Calculator specific colors
         "calc-bg": "#000000",
         "calc-button": "#333333",
