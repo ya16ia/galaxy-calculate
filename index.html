@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       body {
-        background-color: #000000;
+        background-color: #FFFFFF;
         margin: 0;
         padding: 0;
         height: 100vh;
@@ -20,7 +20,7 @@
       .calculator {
         width: 100%;
         max-width: 400px;
-        background-color: #000000;
+        background-color: #FFFFFF;
       }
       .calc-button {
         width: 70px;
@@ -30,18 +30,18 @@
         margin: 8px;
         font-size: 24px;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 0.1s;
       }
       .calc-button:active {
         transform: scale(0.95);
       }
       .number-button {
-        background-color: #333333;
-        color: white;
+        background-color: #F2F2F2;
+        color: #000000;
       }
       .operator-button {
-        background-color: #333333;
-        color: white;
+        background-color: #F2F2F2;
+        color: #2E8B57;
       }
       .equals-button {
         background-color: #2E8B57;
@@ -51,7 +51,7 @@
         height: 120px;
         padding: 20px;
         text-align: right;
-        color: white;
+        color: #000000;
       }
       .result {
         font-size: 48px;
@@ -135,19 +135,19 @@
             
             <div className="grid grid-cols-4 gap-2 p-4">
               <button className="calc-button operator-button" onClick={handleClear}>C</button>
-              <button className="calc-button operator-button" onClick={handlePlusMinus}>+/-</button>
+              <button className="calc-button operator-button" onClick={handlePlusMinus}>±</button>
               <button className="calc-button operator-button" onClick={handlePercent}>%</button>
-              <button className="calc-button operator-button" onClick={() => handleOperator("/")}>÷</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("/")}>&divide;</button>
               
               <button className="calc-button number-button" onClick={() => handleNumber("7")}>7</button>
               <button className="calc-button number-button" onClick={() => handleNumber("8")}>8</button>
               <button className="calc-button number-button" onClick={() => handleNumber("9")}>9</button>
-              <button className="calc-button operator-button" onClick={() => handleOperator("*")}>×</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("*")}>&times;</button>
               
               <button className="calc-button number-button" onClick={() => handleNumber("4")}>4</button>
               <button className="calc-button number-button" onClick={() => handleNumber("5")}>5</button>
               <button className="calc-button number-button" onClick={() => handleNumber("6")}>6</button>
-              <button className="calc-button operator-button" onClick={() => handleOperator("-")}>-</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("-")}>−</button>
               
               <button className="calc-button number-button" onClick={() => handleNumber("1")}>1</button>
               <button className="calc-button number-button" onClick={() => handleNumber("2")}>2</button>
