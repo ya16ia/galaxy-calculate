@@ -1,17 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>galaxy-calculate</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
-    <meta property="og:image" content="/og-image.png" />
+    <title>آلة حاسبة سامسونج</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #000000;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .calculator {
+        width: 100%;
+        max-width: 400px;
+        background-color: #000000;
+      }
+      .calc-button {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: none;
+        margin: 8px;
+        font-size: 24px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .calc-button:active {
+        transform: scale(0.95);
+      }
+      .number-button {
+        background-color: #333333;
+        color: white;
+      }
+      .operator-button {
+        background-color: #333333;
+        color: white;
+      }
+      .equals-button {
+        background-color: #2E8B57;
+        color: white;
+      }
+      .display {
+        height: 120px;
+        padding: 20px;
+        text-align: right;
+        color: white;
+      }
+      .result {
+        font-size: 48px;
+        margin: 0;
+      }
+      .expression {
+        font-size: 24px;
+        color: #666;
+        height: 30px;
+        margin-bottom: 10px;
+      }
+    </style>
   </head>
-
   <body>
     <div id="root"></div>
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="text/babel">
+      function Calculator() {
+        const [display, setDisplay] = React.useState("0");
+        const [expression, setExpression] = React.useState("");
+        const [newNumber, setNewNumber] = React.useState(true);
+
+        const vibrate = () => {
+          if (navigator.vibrate) {
+            navigator.vibrate(20);
+          }
+        };
+
+        const handleNumber = (num) => {
+          vibrate();
+          if (newNumber) {
+            setDisplay(num);
+            setNewNumber(false);
+          } else {
+            setDisplay(display + num);
+          }
+        };
+
+        const handleOperator = (op) => {
+          vibrate();
+          setExpression(display + " " + op);
+          setNewNumber(true);
+        };
+
+        const handleEquals = () => {
+          vibrate();
+          try {
+            const result = eval(expression + display);
+            setDisplay(String(result));
+            setExpression("");
+            setNewNumber(true);
+          } catch (error) {
+            setDisplay("Error");
+          }
+        };
+
+        const handleClear = () => {
+          vibrate();
+          setDisplay("0");
+          setExpression("");
+          setNewNumber(true);
+        };
+
+        const handlePercent = () => {
+          vibrate();
+          const num = parseFloat(display) / 100;
+          setDisplay(String(num));
+          setNewNumber(true);
+        };
+
+        const handlePlusMinus = () => {
+          vibrate();
+          setDisplay(String(-parseFloat(display)));
+        };
+
+        return (
+          <div className="calculator">
+            <div className="display">
+              <div className="expression">{expression}</div>
+              <div className="result">{display}</div>
+            </div>
+            
+            <div className="grid grid-cols-4 gap-2 p-4">
+              <button className="calc-button operator-button" onClick={handleClear}>C</button>
+              <button className="calc-button operator-button" onClick={handlePlusMinus}>+/-</button>
+              <button className="calc-button operator-button" onClick={handlePercent}>%</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("/")}>÷</button>
+              
+              <button className="calc-button number-button" onClick={() => handleNumber("7")}>7</button>
+              <button className="calc-button number-button" onClick={() => handleNumber("8")}>8</button>
+              <button className="calc-button number-button" onClick={() => handleNumber("9")}>9</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("*")}>×</button>
+              
+              <button className="calc-button number-button" onClick={() => handleNumber("4")}>4</button>
+              <button className="calc-button number-button" onClick={() => handleNumber("5")}>5</button>
+              <button className="calc-button number-button" onClick={() => handleNumber("6")}>6</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("-")}>-</button>
+              
+              <button className="calc-button number-button" onClick={() => handleNumber("1")}>1</button>
+              <button className="calc-button number-button" onClick={() => handleNumber("2")}>2</button>
+              <button className="calc-button number-button" onClick={() => handleNumber("3")}>3</button>
+              <button className="calc-button operator-button" onClick={() => handleOperator("+")}>+</button>
+              
+              <button className="calc-button number-button" onClick={() => handleNumber("0")}>0</button>
+              <button className="calc-button number-button" onClick={() => handleNumber(".")}>.</button>
+              <button className="calc-button equals-button col-span-2" onClick={handleEquals}>=</button>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<Calculator />, document.getElementById("root"));
+    </script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
   </body>
 </html>
